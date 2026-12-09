@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SyncBoard · pizarra de notas en equipo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="join" class="join">
+    <form id="joinForm" class="join-card" autocomplete="off">
+      <h1>SyncBoard</h1>
+      <p>Una pizarra de notas que todos ven y editan a la vez.</p>
+      <label>Código de sala <input id="room" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_-]{3,20}" placeholder="ej. proyecto-fp"></label>
+      <label>Tu nombre <input id="user" required maxlength="20" placeholder="ej. Ana"></label>
+      <button type="submit">Entrar a la sala</button>
+      <p id="joinError" class="join-error" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header class="bar">
+      <strong class="brand">SyncBoard</strong>
+      <span id="roomLabel" class="room"></span>
+      <span id="status" class="status" data-state="connecting">Conectando…</span>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Color de la nota nueva"></div>
+      <button id="addNote" type="button">Nueva nota</button>
+      <div id="users" class="users" aria-label="Personas conectadas"></div>
+    </header>
+    <div class="body">
+      <div id="board" class="board"><div id="canvas" class="canvas"></div></div>
+      <aside class="side">
+        <h2>Historial</h2>
+        <ol id="history" class="history"></ol>
+      </aside>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

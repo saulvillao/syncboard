@@ -1,0 +1,22 @@
+{
+  "name": "syncboard",
+  "version": "1.0.0",
+  "description": "Pizarra colaborativa en tiempo real (Node + ws + RxJS)",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node server/shell/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "rxjs": "^7.8.2",
+    "ws": "^8.23.1"
+  },
+  "type": "module"
+}
